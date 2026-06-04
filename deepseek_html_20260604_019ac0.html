@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>AD8极早期失智症筛查量表 | 老年认知自测</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef3fa;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+            padding: 20px 16px 40px;
+            line-height: 1.5;
+            color: #1a3e50;
+        }
+
+        /* 主容器 */
+        .ad8-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 1.8rem 1.5rem 2.2rem;
+        }
+
+        /* 头部说明 */
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #cbe0f0;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+        .header h1 {
+            font-size: 1.9rem;
+            color: #135b7a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #e2eff9;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #1f6a8c;
+        }
+        .intro {
+            margin-top: 10px;
+            background: #f3f9ff;
+            padding: 10px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .notice {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #2c7aa0;
+            background: #fef7e0;
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 30px;
+        }
+
+        /* 量表说明卡 */
+        .info-card {
+            background: #f0f6fe;
+            border-radius: 28px;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            border-left: 5px solid #4797c1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .score-guide {
+            font-weight: 600;
+        }
+        .score-guide span {
+            background: white;
+            padding: 4px 12px;
+            border-radius: 40px;
+            margin: 0 4px;
+        }
+
+        /* 问题列表样式 - 卡片式，每道题独立 */
+        .questions-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0 1rem;
+        }
+        .question-item {
+            background: #ffffff;
+            border: 1px solid #e2edf5;
+            border-radius: 28px;
+            padding: 1rem 1.2rem;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .question-item:hover {
+            background: #fefefd;
+            border-color: #c0d9ec;
+        }
+        .q-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 0.9rem;
+            color: #135b7a;
+            line-height: 1.4;
+            padding-right: 8px;
+        }
+        .q-num {
+            background: #d9eaf3;
+            border-radius: 30px;
+            display: inline-block;
+            width: 28px;
+            text-align: center;
+            font-size: 0.85rem;
+            margin-right: 10px;
+            color: #135b7a;
+        }
+        /* 选项组 三个选项横向 */
+        .options-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 4px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f7fafd;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            border: 1px solid #d9e2ec;
+            transition: 0.1s;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+        .option:hover {
+            background: #eaf2f9;
+            border-color: #90b4d0;
+        }
+        input[type="radio"] {
+            width: 1.2rem;
+            height: 1.2rem;
+            accent-color: #2c7cb6;
+            margin: 0;
+            cursor: pointer;
+        }
+        .option label {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1f5775;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+
+        /* 按钮区域 */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 2rem 0 1.5rem;
+        }
+        button {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.7rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #eef2f7;
+            color: #1f5a7a;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .btn-submit {
+            background: #2c7cb6;
+            color: white;
+            box-shadow: 0 6px 14px rgba(44,124,182,0.25);
+        }
+        .btn-submit:hover {
+            background: #1f6292;
+            transform: translateY(-2px);
+        }
+        .btn-reset {
+            background: #edf2f6;
+            border: 1px solid #cbdbe2;
+        }
+        .btn-reset:hover {
+            background: #e2e8f0;
+        }
+
+        /* 结果面板 */
+        .result-panel {
+            background: #f7fbfe;
+            border-radius: 28px;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1rem;
+            border-top: 4px solid #2c7cb6;
+            transition: 0.2s;
+        }
+        .score-summary {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: #ffffffc9;
+            padding: 0.6rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            color: #135b7a;
+        }
+        .risk-message {
+            background: #fff5e6;
+            padding: 12px 18px;
+            border-radius: 28px;
+            margin: 12px 0;
+            font-weight: 500;
+        }
+        .positive-list {
+            background: #fef5ea;
+            border-left: 5px solid #e7a34b;
+            padding: 10px 16px;
+            border-radius: 20px;
+            margin: 12px 0;
+        }
+        .positive-list ul {
+            margin-left: 1.2rem;
+            margin-top: 6px;
+        }
+        .positive-list li {
+            margin: 8px 0;
+            font-size: 0.92rem;
+        }
+        .footnote {
+            font-size: 0.8rem;
+            color: #6c98b3;
+            text-align: center;
+            margin-top: 1rem;
+            border-top: 1px dashed #cde0ed;
+            padding-top: 1rem;
+        }
+        .warning {
+            background: #fbe9e7;
+            border-left-color: #c7442e;
+        }
+        hr {
+            margin: 12px 0;
+        }
+        @media (max-width: 650px) {
+            .ad8-container {
+                padding: 1.2rem 1rem;
+            }
+            .options-group {
+                gap: 0.6rem;
+            }
+            .option {
+                padding: 0.4rem 0.9rem;
+            }
+            .q-text {
+                font-size: 0.98rem;
+            }
+            .score-summary {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="ad8-container" id="ad8App">
+    <div class="header">
+        <h1>📋 AD8极早期失智症筛查量表 <span class="badge">知情者问卷</span></h1>
+        <div class="intro">⭐ 请根据近几年的变化，为长辈或自身情况勾选最合适的选项 ⭐</div>
+        <div class="notice">📌 建议由熟悉情况的家人或本人作答 | 耗时约2-3分钟</div>
+    </div>
+
+    <div class="info-card">
+        <div class="score-guide">🧾 评分规则：每项 <strong>“有”</strong> = 1分 &nbsp;&nbsp;总分范围 0~8分</div>
+        <div>✅ 0-1分 → 认知功能基本正常 &nbsp;|&nbsp; ⚠️ ≥2分 → 存在认知受损风险，建议就医</div>
+    </div>
+
+    <!-- 题目动态渲染位置 -->
+    <div id="questionsContainer" class="questions-area"></div>
+
+    <div class="action-buttons">
+        <button class="btn-submit" id="submitAD8">📊 提交评估 & 查看结果</button>
+        <button class="btn-reset" id="resetAD8">🔄 重置所有选项</button>
+    </div>
+
+    <div id="resultPanel" class="result-panel" style="display: none;">
+        <!-- 结果会动态渲染 -->
+    </div>
+    <div class="footnote">
+        🌟 AD8量表已被北京、上海、杭州等多地社区认知筛查采用。杭州已将AD8用于全市65岁以上老年人免费认知障碍初筛。<br>
+        📍 本结果仅为初步风险评估，不能替代医生诊断。若总分≥2分，请及时前往神经内科/记忆门诊进一步检查。
+    </div>
+</div>
+
+<script>
+    // ---------- AD8量表题目数据 (8个核心问题) ----------
+    const AD8_QUESTIONS = [
+        { id: 1, text: "判断力出现困难，例如容易落入圈套或骗局、做出不合理的财物决定，或买了对受礼者不合宜的礼物" },
+        { id: 2, text: "对活动和嗜好的兴趣降低" },
+        { id: 3, text: "会重复相同的问题、故事或陈述" },
+        { id: 4, text: "在学习如何使用工具和设备上有困难，例如电视、空调、洗衣机、微波炉、遥控器等" },
+        { id: 5, text: "忘记正确的月份和年份" },
+        { id: 6, text: "处理复杂财务上有困难，例如个人或家庭的收支平衡、缴付账单等" },
+        { id: 7, text: "记住约会的时间有困难" },
+        { id: 8, text: "有持续的思考和记忆方面的问题" }
+    ];
+
+    // 存储每个问题的radio组引用 (便于重置、统计)
+    let questionRadios = [];   // 每个元素: { radios: NodeList, questionId, questionText }
+
+    // 渲染整个量表
+    function renderAD8() {
+        const container = document.getElementById('questionsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        questionRadios = [];
+
+        AD8_QUESTIONS.forEach((q, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question-item';
+            qDiv.dataset.qid = q.id;
+
+            // 问题文本
+            const qTextDiv = document.createElement('div');
+            qTextDiv.className = 'q-text';
+            qTextDiv.innerHTML = `<span class="q-num">${q.id}</span> ${escapeHtml(q.text)}`;
+            qDiv.appendChild(qTextDiv);
+
+            // 选项组: 有 / 没有 / 不知道
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options-group';
+
+            const groupName = `ad8_q${q.id}`;
+            const options = [
+                { value: 'yes', label: '✓ 有' },
+                { value: 'no', label: '✗ 没有' },
+                { value: 'unknown', label: '? 不知道' }
+            ];
+
+            // 储存radio列表
+            const radioList = [];
+
+            options.forEach(opt => {
+                const radioId = `${groupName}_${opt.value}`;
+                const wrapper = document.createElement('div');
+                wrapper.className = 'option';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = groupName;
+                radio.value = opt.value;
+                radio.id = radioId;
+
+                const label = document.createElement('label');
+                label.htmlFor = radioId;
+                label.textContent = opt.label;
+
+                wrapper.appendChild(radio);
+                wrapper.appendChild(label);
+                optionsDiv.appendChild(wrapper);
+
+                radioList.push(radio);
+            });
+
+            qDiv.appendChild(optionsDiv);
+            container.appendChild(qDiv);
+
+            // 存储元数据
+            questionRadios.push({
+                questionId: q.id,
+                questionText: q.text,
+                radios: radioList,
+                groupName: groupName
+            });
+        });
+    }
+
+    // 简单防XSS
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // 重置所有选项 (清除所有radio选中状态)
+    function resetAllAnswers() {
+        for (let item of questionRadios) {
+            if (item.radios && item.radios.length) {
+                item.radios.forEach(radio => {
+                    radio.checked = false;
+                });
+            }
+        }
+        // 隐藏结果面板
+        const resultDiv = document.getElementById('resultPanel');
+        if (resultDiv) {
+            resultDiv.style.display = 'none';
+            resultDiv.innerHTML = '';
+        }
+    }
+
+    // 提交评分 + 详细分析
+    function submitAssessment() {
+        let totalScore = 0;
+        let positiveItems = [];      // 存储选了“有”的问题 { id, text }
+        let missingAnswers = [];     // 存储未作答的问题id及文本（用于提醒，但不强制）
+        let allAnswered = true;
+
+        // 遍历每个问题，检查选中的radio
+        for (let item of questionRadios) {
+            let selectedRadio = null;
+            for (let radio of item.radios) {
+                if (radio.checked) {
+                    selectedRadio = radio;
+                    break;
+                }
+            }
+
+            if (!selectedRadio) {
+                allAnswered = false;
+                missingAnswers.push({ id: item.questionId, text: item.questionText });
+                continue; // 未选则不计入阳性，也不算分
+            }
+
+            const selectedValue = selectedRadio.value;
+            if (selectedValue === 'yes') {
+                totalScore += 1;
+                positiveItems.push({ id: item.questionId, text: item.questionText });
+            }
+            // 选了“没有”或“不知道” 都不加分
+        }
+
+        // 准备结果面板显示
+        const resultPanel = document.getElementById('resultPanel');
+        if (!resultPanel) return;
+
+        // 构建结果HTML
+        let html = `<div class="score-summary">📌 AD8总分：<strong style="font-size:1.8rem;">${totalScore}</strong> 分 / 8 分</div>`;
+
+        // 风险提示区
+        if (totalScore >= 2) {
+            html += `<div class="risk-message" style="background:#ffe6e0; border-left:5px solid #c7442e;">
+                        ⚠️ <strong>得分 ${totalScore}分，提示存在认知功能受损风险</strong><br>
+                        建议：请尽快前往正规医院的 <strong>神经内科</strong> 或 <strong>记忆门诊</strong> 进行专业评估（如MMSE、MoCA等检查），
+                        越早干预效果越好。不要过度焦虑，但需重视。
+                     </div>`;
+        } else {
+            html += `<div class="risk-message" style="background:#e1f3e8; border-left:5px solid #2e8b57;">
+                        ✅ <strong>得分 ${totalScore}分，认知功能基本正常</strong><br>
+                        继续保持健康生活方式（积极社交、脑力活动、均衡饮食、控制慢病），每年定期体检，并留意细微变化。
+                     </div>`;
+        }
+
+        // 阳性症状列表（选“有”的条目）
+        if (positiveItems.length > 0) {
+            html += `<div class="positive-list">
+                        <strong>📋 您在以下 ${positiveItems.length} 个方面注意到“有”变化（阳性症状）：</strong>
+                        <ul>`;
+            positiveItems.forEach(item => {
+                html += `<li>🔹 <strong>问题${item.id}：</strong> ${escapeHtml(item.text)}</li>`;
+            });
+            html += `</ul><div style="font-size:0.85rem; margin-top:8px;">💡 以上条目可作为就医时向医生描述的主要参考，有助于精准评估。</div>
+                     </div>`;
+        } else {
+            html += `<div class="positive-list" style="background:#eef2f5; border-left-color:#8bb3cf;">
+                        <strong>✨ 未发现明显阳性条目</strong> — 继续保持良好的脑健康习惯。
+                     </div>`;
+        }
+
+        // 未作答提醒
+        if (missingAnswers.length > 0) {
+            html += `<div style="background: #fff2db; border-radius: 20px; padding: 10px 16px; margin-top: 12px;">
+                        ⚠️ <strong>提醒</strong>：您有 ${missingAnswers.length} 个问题未作答（问题 ${missingAnswers.map(m=>m.id).join(', ')}）。<br>
+                        建议完整作答以便获得更准确的初步评估。当前分数仅基于已选“有”的条目统计。
+                     </div>`;
+        }
+
+        // 附加小贴士 + 杭州项目案例
+        html += `<hr style="margin: 16px 0 8px;">
+                  <div style="font-size:0.85rem; color:#306f92;">
+                    🏥 <strong>就医科室首选</strong>：神经内科 / 记忆门诊 / 老年科。AD8量表敏感性高，<br>
+                    若≥2分则建议完善头颅MRI、认知量表及血液检查。<br>
+                    📍 补充信息：杭州市已为全市65岁以上老年人提供AD8免费筛查，早期筛查意义重大。
+                  </div>`;
+
+        resultPanel.innerHTML = html;
+        resultPanel.style.display = 'block';
+
+        // 平滑滚动到结果区
+        resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // 绑定按钮事件
+    function bindEvents() {
+        const submitBtn = document.getElementById('submitAD8');
+        const resetBtn = document.getElementById('resetAD8');
+
+        if (submitBtn) {
+            submitBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                submitAssessment();
+            });
+        }
+        if (resetBtn) {
+            resetBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                resetAllAnswers();
+                // 可选额外提示
+                const resultDiv = document.getElementById('resultPanel');
+                if (resultDiv.style.display !== 'none') {
+                    resultDiv.style.display = 'none';
+                }
+                // 滚动到顶部
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+    }
+
+    // 初始化
+    function init() {
+        renderAD8();      // 绘制8个题目
+        bindEvents();     // 提交与重置
+        // 初始结果面板隐藏
+        const resultDiv = document.getElementById('resultPanel');
+        if (resultDiv) resultDiv.style.display = 'none';
+    }
+
+    init();
+</script>
+</body>
+</html>
